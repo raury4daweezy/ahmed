@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Kgahlego 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: "Georgia", serif;
+      color: #5a1a2c;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 1.5s ease;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    button:hover {
+      background: #e63950;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .choices button {
+      width: 100%;
+      margin: 10px 0;
+      background: #ff7a8a;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST SCREEN -->
+  <div class="card" id="intro">
+    <h1>Hey Kgahlego 💕</h1>
+    <p>
+      I wish I could spend this Valentine’s Day with you…  
+      Being in long distance honestly kills my soul 💔😔  
+      Every day without you makes me miss you even more 🥺💖  
+      You’re my favorite person, my safe place, my princess 👑✨
+    </p>
+    <p>
+      So I made this little something… just for you 🌹💌
+    </p>
+    <button onclick="showQuestion()">Click me, princess 👑</button>
+  </div>
+
+  <!-- SECOND SCREEN -->
+  <div class="card hidden" id="question">
+    <h1>Will you be my Valentine, princess? 💘👑</h1>
+    <div class="choices">
+      <button onclick="yesAnswer()">Yes ? 💖</button>
+      <button onclick="yesAnswer()">Yes 😊</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="card hidden" id="final">
+    <h1>I knew it 😌💞</h1>
+    <p>
+      Thank you for choosing me, Kgahlego ❤️  
+      No distance could ever change how much I love you 🌍💘  
+      Happy Valentine’s Day, my love 🌹
+    </p>
+  </div>
+
+  <script>
+    function showQuestion() {
+      document.getElementById("intro").classList.add("hidden");
+      document.getElementById("question").classList.remove("hidden");
+      startHearts();
+    }
+
+    function yesAnswer() {
+      document.getElementById("question").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
